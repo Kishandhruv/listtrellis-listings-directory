@@ -1,0 +1,311 @@
+/* ListTrellis directory styles. Colors follow the theme where possible. */
+
+.listtrellis {
+	--listtrellis-gap: 1.5rem;
+	--listtrellis-radius: 8px;
+	--listtrellis-border: color-mix(in srgb, currentcolor 15%, transparent);
+	--listtrellis-muted: color-mix(in srgb, currentcolor 65%, transparent);
+	--listtrellis-accent: var(--wp--preset--color--primary, #2f6f4f);
+	--listtrellis-accent-text: #fff;
+}
+
+.listtrellis[aria-busy="true"] .listtrellis__results {
+	opacity: 0.5;
+	pointer-events: none;
+	transition: opacity 0.15s;
+}
+
+/* Filters */
+.listtrellis-filters {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 1rem;
+	align-items: flex-end;
+	margin: 0 0 var(--listtrellis-gap);
+	padding: 1rem;
+	border: 1px solid var(--listtrellis-border);
+	border-radius: var(--listtrellis-radius);
+}
+
+.listtrellis-filters__field {
+	display: flex;
+	flex-direction: column;
+	gap: 0.25rem;
+	flex: 1 1 10rem;
+	min-width: 0;
+	margin: 0;
+	padding: 0;
+	border: 0;
+}
+
+.listtrellis-filters__field--search {
+	flex-basis: 14rem;
+}
+
+.listtrellis-filters label,
+.listtrellis-filters legend {
+	font-size: 0.875em;
+	font-weight: 600;
+	padding: 0;
+}
+
+.listtrellis-filters input,
+.listtrellis-filters select {
+	width: 100%;
+	min-height: 2.5rem;
+	padding: 0.4rem 0.6rem;
+	font: inherit;
+	box-sizing: border-box;
+}
+
+.listtrellis-filters__price {
+	flex-direction: row;
+	flex-wrap: wrap;
+	align-items: center;
+}
+
+.listtrellis-filters__price legend {
+	width: 100%;
+	margin-bottom: 0.25rem;
+}
+
+.listtrellis-filters__price input {
+	flex: 1 1 4rem;
+	width: auto;
+}
+
+.listtrellis-filters__actions {
+	display: flex;
+	gap: 0.5rem;
+}
+
+.listtrellis-filters button {
+	min-height: 2.5rem;
+	padding: 0.4rem 1rem;
+	font: inherit;
+	cursor: pointer;
+	border-radius: 4px;
+}
+
+.listtrellis-filters__submit {
+	color: var(--listtrellis-accent-text);
+	background: var(--listtrellis-accent);
+	border: 1px solid var(--listtrellis-accent);
+}
+
+.listtrellis-filters__reset {
+	color: inherit;
+	background: transparent;
+	border: 1px solid var(--listtrellis-border);
+}
+
+/* With JavaScript, filters apply instantly: no Filter button needed. */
+.listtrellis.is-enhanced .listtrellis-filters__submit {
+	display: none;
+}
+
+/* Results */
+.listtrellis__count {
+	margin: 0 0 1rem;
+	color: var(--listtrellis-muted);
+}
+
+.listtrellis__grid {
+	display: grid;
+	grid-template-columns: repeat(var(--listtrellis-columns, 3), minmax(0, 1fr));
+	gap: var(--listtrellis-gap);
+	margin: 0;
+	padding: 0;
+	list-style: none;
+}
+
+.listtrellis__item {
+	margin: 0;
+}
+
+@media (max-width: 900px) {
+
+	.listtrellis__grid {
+		grid-template-columns: repeat(min(var(--listtrellis-columns, 3), 2), minmax(0, 1fr));
+	}
+}
+
+@media (max-width: 600px) {
+
+	.listtrellis__grid {
+		grid-template-columns: 1fr;
+	}
+}
+
+.listtrellis__empty,
+.listtrellis__error {
+	padding: 1rem;
+	border: 1px dashed var(--listtrellis-border);
+	border-radius: var(--listtrellis-radius);
+}
+
+.listtrellis__error {
+	border-style: solid;
+	border-color: #b32d2e;
+}
+
+/* Card */
+.listtrellis-card {
+	display: flex;
+	flex-direction: column;
+	height: 100%;
+	overflow: hidden;
+	border: 1px solid var(--listtrellis-border);
+	border-radius: var(--listtrellis-radius);
+}
+
+.listtrellis-card__media {
+	position: relative;
+	display: block;
+	aspect-ratio: 16 / 10;
+	background: color-mix(in srgb, currentcolor 6%, transparent);
+}
+
+.listtrellis-card__media img {
+	display: block;
+	width: 100%;
+	height: 100%;
+	object-fit: cover;
+}
+
+.listtrellis-card__placeholder {
+	display: block;
+	width: 100%;
+	height: 100%;
+	background: linear-gradient(135deg, color-mix(in srgb, var(--listtrellis-accent) 25%, transparent), color-mix(in srgb, var(--listtrellis-accent) 5%, transparent));
+}
+
+.listtrellis-card__badge {
+	position: absolute;
+	top: 0.75rem;
+	left: 0.75rem;
+	padding: 0.2rem 0.6rem;
+	font-size: 0.75rem;
+	font-weight: 700;
+	text-transform: uppercase;
+	letter-spacing: 0.04em;
+	color: var(--listtrellis-accent-text);
+	background: var(--listtrellis-accent);
+	border-radius: 999px;
+}
+
+.listtrellis-card__body {
+	display: flex;
+	flex: 1;
+	flex-direction: column;
+	gap: 0.5rem;
+	padding: 1rem;
+}
+
+.listtrellis-card__body > * {
+	margin: 0;
+}
+
+.listtrellis-card__category {
+	font-size: 0.8rem;
+	font-weight: 600;
+	text-transform: uppercase;
+	letter-spacing: 0.04em;
+	color: var(--listtrellis-muted);
+}
+
+.listtrellis-card__title {
+	font-size: 1.15rem;
+	line-height: 1.3;
+}
+
+.listtrellis-card__title a {
+	color: inherit;
+	text-decoration: none;
+}
+
+.listtrellis-card__title a:hover,
+.listtrellis-card__title a:focus-visible {
+	text-decoration: underline;
+}
+
+.listtrellis-card__excerpt {
+	font-size: 0.925rem;
+	color: var(--listtrellis-muted);
+}
+
+.listtrellis-card__meta {
+	display: flex;
+	justify-content: space-between;
+	gap: 0.5rem;
+	margin-top: auto !important;
+	padding-top: 0.5rem;
+	font-size: 0.9rem;
+}
+
+.listtrellis-card__price {
+	font-weight: 700;
+}
+
+/* Pagination */
+.listtrellis__pagination {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 0.4rem;
+	margin-top: var(--listtrellis-gap);
+}
+
+.listtrellis__page {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	min-width: 2.5rem;
+	min-height: 2.5rem;
+	padding: 0 0.5rem;
+	color: inherit;
+	text-decoration: none;
+	border: 1px solid var(--listtrellis-border);
+	border-radius: 4px;
+}
+
+.listtrellis__page.is-current {
+	color: var(--listtrellis-accent-text);
+	background: var(--listtrellis-accent);
+	border-color: var(--listtrellis-accent);
+}
+
+/* Single listing details */
+.listtrellis-details {
+	position: relative;
+	margin: 0 0 2rem;
+	padding: 1.25rem;
+	border: 1px solid var(--listtrellis-border, color-mix(in srgb, currentColor 15%, transparent));
+	border-radius: 8px;
+}
+
+.listtrellis-details .listtrellis-card__badge {
+	position: static;
+	display: inline-block;
+	margin-bottom: 0.75rem;
+	--listtrellis-accent: var(--wp--preset--color--primary, #2f6f4f);
+	--listtrellis-accent-text: #fff;
+}
+
+.listtrellis-details__list {
+	display: grid;
+	grid-template-columns: repeat(auto-fit, minmax(12rem, 1fr));
+	gap: 1rem;
+	margin: 0;
+}
+
+.listtrellis-details__list dt {
+	font-size: 0.8rem;
+	font-weight: 600;
+	text-transform: uppercase;
+	letter-spacing: 0.04em;
+	opacity: 0.7;
+}
+
+.listtrellis-details__list dd {
+	margin: 0.15rem 0 0;
+}

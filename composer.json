@@ -1,0 +1,33 @@
+{
+	"name": "kishandhruv/listtrellis",
+	"description": "Listings directory plugin: custom post type, AJAX filters, shortcode, Gutenberg block and REST API.",
+	"type": "wordpress-plugin",
+	"license": "GPL-2.0-or-later",
+	"require": {
+		"php": ">=7.4"
+	},
+	"require-dev": {
+		"phpunit/phpunit": "^9.6",
+		"wp-coding-standards/wpcs": "^3.1",
+		"dealerdirect/phpcodesniffer-composer-installer": "^1.0"
+	},
+	"autoload-dev": {
+		"psr-4": {
+			"ListTrellis\\Tests\\": "tests/"
+		}
+	},
+	"config": {
+		"allow-plugins": {
+			"dealerdirect/phpcodesniffer-composer-installer": true
+		},
+		"platform": {
+			"php": "7.4"
+		}
+	},
+	"scripts": {
+		"test": "phpunit",
+		"lint": "phpcs",
+		"lint:fix": "phpcbf",
+		"zip": "git archive --format=zip --prefix=listtrellis-listings-directory/ -o listtrellis.zip HEAD"
+	}
+}

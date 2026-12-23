@@ -1,0 +1,28 @@
+{
+	"$schema": "https://schemas.wp.org/trunk/block.json",
+	"apiVersion": 3,
+	"name": "listtrellis/listing-grid",
+	"version": "1.0.0",
+	"title": "Listing Grid",
+	"category": "widgets",
+	"icon": "location-alt",
+	"description": "A filterable grid of directory listings with search, category, location and price filters.",
+	"keywords": [ "listings", "directory", "filter", "listtrellis" ],
+	"textdomain": "listtrellis-listings-directory",
+	"attributes": {
+		"perPage": { "type": "number", "default": 9 },
+		"columns": { "type": "number", "default": 3 },
+		"category": { "type": "string", "default": "" },
+		"location": { "type": "string", "default": "" },
+		"orderby": { "type": "string", "default": "newest", "enum": [ "newest", "price_asc", "price_desc", "title" ] },
+		"showFilters": { "type": "boolean", "default": true }
+	},
+	"supports": {
+		"html": false,
+		"align": [ "wide", "full" ],
+		"spacing": { "margin": true, "padding": true }
+	},
+	"editorScript": "file:./index.js",
+	"editorStyle": "listtrellis-frontend",
+	"render": "file:./render.php"
+}
